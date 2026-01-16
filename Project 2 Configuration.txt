@@ -1,0 +1,36 @@
+Project 2 Configuration:
+enable
+configure terminal
+
+Hostname VLAN-Switch
+
+! ---- VLANs ----
+vlan 10
+ name HR
+vlan 20
+ name IT
+vlan 30
+ name FINANCE
+exit
+
+ Access Ports 
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface FastEthernet0/3
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+ exit
+
+end
+write memory
